@@ -26,6 +26,33 @@ Buka `http://localhost:3000`.
 
 Untuk development, provider publik OSM dapat digunakan dengan traffic ringan. Isi `OSM_SERVICE_CONTACT` dengan email operator yang valid sebelum deployment. Layanan publik FOSSGIS memiliki batas satu routing request per detik dan tidak menjamin SLA.
 
+## Menjalankan dengan Docker
+
+Salin konfigurasi environment, isi `OSM_SERVICE_CONTACT` dengan kontak operator yang valid, lalu bangun dan jalankan container:
+
+```bash
+cp .env.example .env
+# Edit .env dan ganti OSM_SERVICE_CONTACT
+docker compose up --build -d
+docker compose port web 3000
+```
+
+Buka URL yang ditampilkan oleh `docker compose port web 3000`. Port host dipilih acak secara default agar tidak bentrok; ubah `APP_PORT` di `.env` menjadi nomor tertentu bila ingin port tetap. Contoh:
+
+```bash
+APP_PORT=3000 docker compose up --build -d
+```
+
+Cek status atau hentikan layanan dengan:
+
+```bash
+docker compose ps
+docker compose logs -f web
+docker compose down
+```
+
+Image memakai Next.js standalone output, dijalankan sebagai user non-root, tidak memakai volume persisten, dan tidak menyimpan secret di layer image. Nilai provider dibaca saat container dijalankan melalui `.env`; `.env` tetap di-ignore Git dan Docker build context.
+
 ## Environment
 
 | Variable | Default | Keterangan |
@@ -64,7 +91,7 @@ Aplikasi tidak menyimpan URL, koordinat, atau hasil rute. Request ditangani seca
 
 - Google Maps, bila pengguna memberi link pendek yang harus diresolusi
 - Photon/OpenStreetMap (atau Nominatim) untuk nama lokasi
-- OSRM/OpenStreetMap untuk geometri sepeda
+- OSRM/Valhalla/OpenStreetMap untuk geometri rute
 - OpenStreetMap tile server dari browser untuk pratinjau
 
 Penyedia tersebut dapat memiliki logging sendiri. Aplikasi harus menyediakan kebijakan privasi operasional yang menyebut URL produksi dan kontak operator sebelum publikasi.
