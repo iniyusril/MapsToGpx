@@ -37,10 +37,10 @@ docker compose up --build -d
 docker compose port web 3000
 ```
 
-Buka URL yang ditampilkan oleh `docker compose port web 3000`. Port host dipilih acak secara default agar tidak bentrok; ubah `APP_PORT` di `.env` menjadi nomor tertentu bila ingin port tetap. Contoh:
+Buka `http://localhost:11212`. Port host default `11212`; ubah `APP_PORT` dan `PUBLIC_APP_URL` di `.env` bila port tersebut sudah dipakai. Contoh custom port:
 
 ```bash
-APP_PORT=3000 docker compose up --build -d
+APP_PORT=8080 PUBLIC_APP_URL=http://localhost:8080 docker compose up --build -d
 ```
 
 Cek status atau hentikan layanan dengan:
@@ -63,7 +63,7 @@ Image memakai Next.js standalone output, dijalankan sebagai user non-root, tidak
 | `OSM_CAR_ROUTING_URL` | `https://routing.openstreetmap.de/routed-car` | Base URL server OSRM untuk mobil |
 | `OSM_MOTORCYCLE_ROUTING_URL` | `https://valhalla1.openstreetmap.de` | Valhalla motorcycle dengan preferensi tanpa tol/jalan utama |
 | `OSM_FOOT_ROUTING_URL` | `https://routing.openstreetmap.de/routed-foot` | Base URL server OSRM untuk jalan kaki |
-| `PUBLIC_APP_URL` | `http://localhost:3000` | URL publik untuk header Referer |
+| `PUBLIC_APP_URL` | `http://localhost:3000` lokal / `:11212` Docker | URL publik untuk header Referer |
 | `OSM_SERVICE_CONTACT` | - | Email operator; wajib pada deployment production |
 
 Endpoint routing harus memakai profil sepeda. Nilai `OSM_ROUTING_URL` dipakai untuk membentuk:
